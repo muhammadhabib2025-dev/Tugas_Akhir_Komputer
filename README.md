@@ -1,59 +1,58 @@
-Tugas Akhir Aplikasi Komputer
+\documentclass[11pt, a4paper]{article}
 
-Repositori ini dibuat untuk mendokumentasikan dan menyimpan seluruh tugas, laporan praktikum, kode komputasi, serta aset visual terkait mata kuliah Aplikasi Komputer.
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
 
-👤 Identitas Mahasiswa
+\usepackage[indonesian, bidi=basic, provide=*]{babel}
 
-Nama: Muhammad habib Yahya Khairullah
+\babelprovide[import, onchar=ids fonts]{indonesian}
+\babelprovide[import, onchar=ids fonts]{english}
 
-NIM: 25030630044
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
 
-Kelas: Matematika B
+% Add because main language is not English
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
 
-📝 Deskripsi Repositori
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
 
-Repositori ini berisi kumpulan penyelesaian masalah matematis dan pemrograman numerik menggunakan Euler Math Toolbox (EMT). Setiap modul dilengkapi dengan kode sumber eksekusi (.emt), dokumentasi laporan tertulis yang disusun menggunakan LaTeX (.tex), hasil kompilasi dokumen akhir dalam format PDF (.pdf), serta aset gambar atau grafik hasil visualisasi komputasi (images/).
+\title{\textbf{Tugas Akhir Aplikasi Komputer \\ Visualisasi dan Penyelesaian Numerik dengan EMT}}
+\author{
+    Nama: Muhammad Habib Yahya Khairullah \\
+    NIM: 25030630044 \\
+    Kelas: Matematika B
+}
+\date{\today}
 
-Tujuan utama dari pembuatan repositori ini adalah:
+\begin{document}
 
-Mengarsipkan hasil pekerjaan secara terstruktur dan mudah ditelusuri.
+\maketitle
 
-Menyediakan kode komputasi yang dapat direproduksi (reproducible).
+\section{Pendahuluan}
+Laporan ini disusun sebagai bagian dari Tugas Akhir mata kuliah Aplikasi Komputer. Pembahasan berfokus pada penyelesaian numerik dan visualisasi grafik menggunakan perangkat lunak \textit{Euler Math Toolbox} (EMT) untuk fungsi polinomial:
+\begin{equation}
+    f(x) = x^3 - 4x + 1
+\end{equation}
 
-Mendokumentasikan analisis matematis secara rapi dan sistematis.
+\section{Hasil Komputasi dan Grafik}
+Berdasarkan hasil eksekusi pada berkas \texttt{tugas\_01.emt}, diperoleh nilai akar persamaan pada selang $[0, 1]$ adalah $x \approx 0.2541$. Visualisasi grafik fungsi tersebut ditunjukkan pada Gambar \ref{fig:grafik1}.
 
-📂 Struktur Direktori
+\begin{figure}[htbp]
+  \centering
+  \framebox{\parbox{0.8\textwidth}{\centering
+    \vspace{3cm}
+    \textbf{Image Placeholder (grafik\_fungsi\_1.png)} \\
+    \small\textit{Grafik fungsi $f(x) = x^3 - 4x + 1$ hasil ekspor dari EMT.}
+    \vspace{3cm}
+  }}
+  \caption{Grafik fungsi $f(x) = x^3 - 4x + 1$ hasil plot EMT.}
+  \label{fig:grafik1}
+\end{figure}
 
-Berikut adalah susunan folder dan file yang terdapat di dalam repositori ini:
+\section{Kesimpulan}
+Komputasi menggunakan EMT mempermudah pencarian akar persamaan non-linear sekaligus menghasilkan grafik yang dapat langsung diintegrasikan ke dalam dokumen laporan \LaTeX.
 
-nama-repositori-anda/
-├── README.md               # Dokumentasi utama repositori (identitas, deskripsi, panduan)
-├── emt/                    # Kumpulan file lembar kerja Euler Math Toolbox
-│   ├── tugas_01.en         # File notebook EMT (ekstensi standar .en atau .emt)
-│   └── tugas_02.emt
-├── latex/                  # Kode sumber penyusunan dokumen laporan LaTeX
-│   ├── laporan_01.tex      # File utama LaTeX
-│   └── referensi.bib       # File daftar pustaka (opsional)
-├── pdf/                    # Hasil akhir laporan dalam format dokumen portabel
-│   ├── laporan_01.pdf
-│   └── laporan_02.pdf
-└── images/                 # Aset gambar, tangkapan layar, dan grafik hasil plot EMT
-    ├── grafik_fungsi_1.png
-    └── ilustrasi_model.jpg
-
-
-🛠️ Cara Penggunaan & Prasyarat
-
-Untuk menjalankan atau memodifikasi file yang ada di dalam repositori ini, Anda memerlukan perangkat lunak berikut:
-
-Euler Math Toolbox (EMT): Digunakan untuk membuka dan mengeksekusi file yang berada di dalam folder emt/.
-
-Distribusi LaTeX (TeX Live / MiKTeX) atau Overleaf: Digunakan untuk mengompilasi file .tex yang ada di dalam folder latex/ menjadi file .pdf.
-
-PDF Reader: Untuk membaca dokumen hasil akhir pada folder pdf/.
-
-📌 Catatan Tambahan
-
-Pastikan seluruh tautan gambar pada file .tex mengarah ke direktori ../images/ agar proses kompilasi berjalan tanpa kendala.
-
-Commit pembaruan dilakukan secara berkala setiap kali ada penambahan tugas atau revisi laporan.
+\end{document}
